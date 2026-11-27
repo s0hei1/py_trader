@@ -25,32 +25,54 @@ with cols[0]:
     )
 
 
-st.header("Data Browser",divider=True)
+st.header("Data Browser", divider=True)
 
-
-brokers ,symbols ,tfs = state.backtrader_vm.get_market_data_info()
+brokers, symbols, tfs = state.backtrader_vm.get_market_data_info()
 
 broker_map = {b.name: b.id for b in brokers}
 symbol_map = {s.name: s.id for s in symbols}
 tf_list = [t.name for t in tfs]
 
-cols = st.columns(3)
+cols = st.columns(5)
 
+selected_broker = cols[0].selectbox(
+    "Broker",
+    list(broker_map.keys())
+)
 
-selected_broker = cols[0].selectbox("Broker", list(broker_map.keys()))
-selected_symbol = cols[1].selectbox("Symbol", list(symbol_map.keys()))
-selected_tf = cols[2].selectbox("Time Frame", tf_list)
+selected_symbol = cols[1].selectbox(
+    "Symbol",
+    list(symbol_map.keys())
+)
+
+selected_tf = cols[2].selectbox(
+    "Time Frame",
+    tf_list
+)
+
+from_datetime = cols[3].date_input(
+    "From Date",
+    value=None,
+    format="YYYY-MM-DD"
+)
+
+to_datetime = cols[4].date_input(
+    "To Date",
+    value=None,
+    format="YYYY-MM-DD"
+)
 
 if st.button("Load Candles"):
     try:
         state.backtrader_vm.get_market_data(
             time_frame_name=selected_tf,
             broker_id=broker_map[selected_broker],
-            symbol_id=symbol_map[selected_symbol]
+            symbol_id=symbol_map[selected_symbol],
+            from_datetime=from_datetime,
+            to_datetime=to_datetime
         )
     except Exception as e:
         st.error(f"Failed loading candles: {e}")
-
 
 
 st.header("Backtrader",divider=True)

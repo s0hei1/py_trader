@@ -40,7 +40,7 @@ def candles_browser_view(
     if st.button("Load Candles"):
         try:
             req = ReadManyCandlesRequest(
-                time_frame_name=selected_tf,
+                time_frame_id=selected_tf,
                 broker_id=broker_map[selected_broker],
                 symbol_id=symbol_map[selected_symbol]
             )

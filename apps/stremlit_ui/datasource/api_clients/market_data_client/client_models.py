@@ -83,6 +83,9 @@ class ReadManyCandlesRequest:
     time_frame_id : str
     broker_id : int
     symbol_id : int
+    from_datetime : datetime | None = None
+    to_datetime : datetime | None = None
+
 
     def to_dict(self):
         d = asdict(self)

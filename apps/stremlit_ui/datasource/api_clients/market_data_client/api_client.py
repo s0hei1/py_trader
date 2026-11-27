@@ -12,7 +12,7 @@ def market_data_client_factory(
 ):
     return Client(
         base_url=base_url,
-        timeout=5
+        timeout=60
     )
 
 

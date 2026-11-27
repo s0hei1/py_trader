@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from apps.stremlit_ui.datasource.api_clients.market_data_client.api_client import MarketDataAPIClient
 from apps.stremlit_ui.datasource.api_clients.market_data_client.client_models import BrokerModel, SymbolModel, \
     TimeFrameModel, ReadManyCandlesRequest
@@ -13,7 +15,7 @@ from apps.stremlit_ui.datasource.models import AnalyzerDataModel, TradeAnalyzerM
 from toolz import first
 from third_party.backtrader_plus.analyzers import TradeDetailsAnalyzer
 from backtrader.plot import Plot
-
+from datetime import datetime, time, timezone
 
 
 class BackTraderVM:
@@ -119,7 +121,7 @@ class BackTraderVM:
 
         analyzer: EquityTracker = getattr(self._cerebro_result.analyzers, analyzer_attr_name)
         df = analyzer.get_analysis(as_dataframe=True)
-        df['Equity'] = df['Equity'] / 100
+        df['Equity'] = df['Equity'] - 1000000
         df['Equity'] = df['Equity'].astype(int)
         return df
 
@@ -149,12 +151,35 @@ class BackTraderVM:
     def get_market_data_info(self) -> tuple[list[BrokerModel],list[SymbolModel],list[TimeFrameModel]]:
         return self._market_data_brokers, self._market_data_symbols, self._market_data_time_frames
 
-    def get_market_data(self, broker_id : int, symbol_id : int, time_frame_name : str):
+    def get_market_data(
+            self,
+            broker_id : int,
+            symbol_id : int,
+            time_frame_name : str,
+            from_datetime : datetime | None = None,
+            to_datetime : datetime | None = None,
+
+    ):
+
+        from_datetime = (
+            datetime.combine(from_datetime, time.min, tzinfo=timezone.utc)
+            if from_datetime is not None
+            else None
+        )
+
+        to_datetime = (
+            datetime.combine(to_datetime, time.max, tzinfo=timezone.utc)
+            if to_datetime is not None
+            else None
+        )
+
         self._market_data = self._market_data_api_client.get_candles(
             ReadManyCandlesRequest(
                 time_frame_id = time_frame_name,
                 broker_id = broker_id,
                 symbol_id = symbol_id,
+                from_datetime = from_datetime,
+                to_datetime = to_datetime,
             ),
             to_dataframe=True
         )
