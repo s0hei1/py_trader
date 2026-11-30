@@ -1,6 +1,8 @@
 from apps.py_trader.data.config.settings import Settings
 from fastapi import Depends
 from apps.py_trader.data.db.db import get_db
+from apps.py_trader.data.repository.broker_repo import BrokerRepo
+from apps.py_trader.data.repository.candle_repo import CandleRepo
 from apps.py_trader.data.repository.config_repo import ConfigRepo
 from apps.py_trader.data.repository.flags_repo import FlagsRepo
 from apps.py_trader.data.repository.pattern_repo import PatternRepo
@@ -43,5 +45,13 @@ class Container(object):
     @classmethod
     def place_order_request_doc_repo(cls, db = Depends(get_db)):
         return PlaceOrderRequestDocRepo(db)
+
+    @classmethod
+    def broker_repo(cls, db = Depends(get_db)):
+        return BrokerRepo(db)
+
+    @classmethod
+    def candle_repo(cls, db = Depends(get_db)):
+        return CandleRepo(db)
 
 

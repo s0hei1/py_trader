@@ -1,6 +1,6 @@
 from typing import Annotated
 from pydantic import BaseModel, ConfigDict,Field
-from apps.py_trader.data.models.models import Symbol
+from apps.py_trader.data.models import Symbol
 
 class SymbolRead(BaseModel):
     id: int
@@ -12,6 +12,7 @@ class SymbolRead(BaseModel):
 class SymbolCreate(BaseModel):
     base_currency: Annotated[str, Field(max_length=5, min_length=1)]
     quote_currency: Annotated[str, Field(max_length=5, min_length=1)]
+
 
     def to_symbol(self) -> Symbol:
         return Symbol(

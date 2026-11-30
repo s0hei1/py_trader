@@ -2,9 +2,11 @@ from datetime import datetime
 from typing import Sequence
 from sqlalchemy import select, exists
 from sqlalchemy.ext.asyncio import AsyncSession
-from apps.market_data.data.models.models import Candle
+import logging
+from apps.py_trader.data.enums.times_frame_enum import TimeFrameEnum
+from apps.py_trader.data.models import Candle
 from sqlalchemy import func
-
+logger = logging.getLogger(__name__)
 
 class CandleRepo:
 
@@ -20,7 +22,7 @@ class CandleRepo:
 
         symbol_id = candles[0].symbol_id
         time_frame_id = candles[0].time_frame_id
-        broker_id = candles[0].time_frame_id
+        broker_id = candles[0].broker_id
 
         if any([c.symbol_id != symbol_id for c in candles]):
             raise ValueError('all candle must contain same symbol')
@@ -48,6 +50,9 @@ class CandleRepo:
         max_date_time = q_max_date_time.scalar_one_or_none()
         min_date_time = q_min_date_time.scalar_one_or_none()
 
+        print("max_datetime:",max_date_time,' min_datetime: ', min_date_time)
+        print(type(max_date_time), type(min_date_time))
+
         result = None
 
         if max_date_time is not None and min_date_time is not None:
@@ -71,7 +76,7 @@ class CandleRepo:
             self,
             broker_id: int,
             symbol_id: int,
-            time_frame_id : int,
+            time_frame_id : TimeFrameEnum,
             from_date_time : datetime | None = None,
             to_date_time : datetime | None = None,
             count : int | None = None,

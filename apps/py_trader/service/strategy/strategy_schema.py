@@ -2,7 +2,7 @@ from typing import Annotated
 from pydantic import BaseModel, ConfigDict
 from pydantic.fields import Field
 from apps.py_trader.data.enums.strategy_type import StrategyType
-from apps.py_trader.data.models.models import Strategy
+from apps.py_trader.data.models import Strategy
 
 
 class StrategyRead(BaseModel):

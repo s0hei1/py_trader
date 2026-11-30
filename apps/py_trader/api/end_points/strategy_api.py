@@ -1,5 +1,4 @@
 from fastapi import APIRouter, Depends
-
 from apps.py_trader.api.routing_helper.routes import Routes
 from apps.py_trader.data.repository.strategy_repo import StrategyRepo
 from apps.py_trader.di import Container
@@ -13,6 +12,7 @@ async def create_strategy(
         strategy_create : StrategyCreate,
         strategy_repo : StrategyRepo = Depends(Container.strategy_repo)
 ):
+
     strategy = await strategy_repo.create(strategy_create.to_strategy())
     return strategy
 
@@ -20,3 +20,4 @@ async def create_strategy(
 async def create_strategy(strategy_repo : StrategyRepo = Depends(Container.strategy_repo)):
     strategies = await strategy_repo.read_many()
     return strategies
+

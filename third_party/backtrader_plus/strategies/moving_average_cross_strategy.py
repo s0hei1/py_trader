@@ -68,7 +68,7 @@ class MovingAverageCrossStrategy(Strategy):
         risk_amount = balance * (risk / 100)
         stop_size = abs(entry_price - stop_price)
         units = risk_amount / stop_size
-        return int(units)
+        return units
 
     def notify_trade(self, trade: Trade):
         if trade.justopened:

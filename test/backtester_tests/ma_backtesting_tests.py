@@ -1,6 +1,6 @@
 import pytest
 from httpx import AsyncClient
-from apps.backtester.api.router.routes import Routes
+from apps.py_trader.api.routing_helper.routes import Routes
 from global_fixture import async_client,app
 
 @pytest.mark.asyncio

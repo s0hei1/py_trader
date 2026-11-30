@@ -4,7 +4,7 @@ from typing import Annotated
 from pydantic import BaseModel, ConfigDict
 from pydantic.fields import Field
 
-from apps.py_trader.data.models.models import Config
+from apps.py_trader.data.models import Config
 
 
 class ConfigRead(BaseModel):

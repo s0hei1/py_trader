@@ -1,7 +1,7 @@
 from typing import Sequence
 from sqlalchemy import select, exists
 from sqlalchemy.ext.asyncio import AsyncSession
-from apps.py_trader.data.models.models import Symbol
+from apps.py_trader.data.models import Symbol
 
 class SymbolRepo:
 

@@ -133,3 +133,4 @@ __marimo__/
 /.playground
 /src/data/migrations/alembic/versions/*
 /development_db.db
+/.archive

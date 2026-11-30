@@ -2,7 +2,7 @@ from __future__ import annotations
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, model_validator,Field
 from apps.py_trader.data.enums.times_frame_enum import TimeFrameEnum
-from apps.py_trader.data.models.models import Pattern, PatternGroup
+from apps.py_trader.data.models import Pattern, PatternGroup
 from typing import Annotated
 
 class PatternRead(BaseModel):

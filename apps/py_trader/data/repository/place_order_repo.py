@@ -1,6 +1,5 @@
 from sqlalchemy import select,func
 from sqlalchemy.orm import Session
-from src.data.core.models import PlaceOrder
 
 class PlaceOrderRepo:
 

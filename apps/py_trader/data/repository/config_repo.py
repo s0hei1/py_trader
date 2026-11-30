@@ -1,7 +1,7 @@
 from sqlalchemy import select, ScalarResult
 from sqlalchemy.ext.asyncio import AsyncSession
 from toolz import last
-from apps.py_trader.data.models.models import Config
+from apps.py_trader.data.models import Config
 
 
 class ConfigRepo:

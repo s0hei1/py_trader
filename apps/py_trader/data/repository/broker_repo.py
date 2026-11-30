@@ -1,7 +1,7 @@
 from typing import Sequence
 from sqlalchemy import select, exists
 from sqlalchemy.ext.asyncio import AsyncSession
-from apps.market_data.data.models.models import Broker
+from apps.py_trader.data.models import Broker
 
 class BrokerRepo:
 

@@ -1,6 +1,5 @@
 from enum import Enum
 
-
 class TimeFrameEnum(Enum):
     M1 = 'm1'
     M5 = 'm5'
@@ -10,3 +9,4 @@ class TimeFrameEnum(Enum):
     Daily = 'daily'
     Weekly = 'weekly'
     Monthly = 'monthly'
+

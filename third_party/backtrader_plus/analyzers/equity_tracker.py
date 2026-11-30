@@ -24,9 +24,3 @@ class EquityTracker(Analyzer):
             return pd.DataFrame(self.rets,columns=['Index', 'Equity'])
 
         return self.rets
-
-
-
-
-
-

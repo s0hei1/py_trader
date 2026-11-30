@@ -41,3 +41,19 @@ class Routes:
 
         ReadOnePlaceOrderRequest: ClassVar[str] = '/read_one_place_order_request'
 
+    class Candle:
+        PREFIX: ClassVar[str] = '/candle'
+        CreateMany: ClassVar[str] = '/create_many'
+        CreateManyByFile: ClassVar[str] = '/create_many_by_file'
+        ReadMany: ClassVar[str] = '/read_many'
+
+    class Broker:
+        PREFIX: ClassVar[str] = '/broker'
+        CreateOne: ClassVar[str] = '/create_one'
+        ReadMany: ClassVar[str] = '/read_many'
+
+
+    class TimeFrame:
+        PREFIX: ClassVar[str] = '/time_frame'
+        CreateOne: ClassVar[str] = '/create_one'
+        ReadMany: ClassVar[str] = '/read_many'

@@ -1,6 +1,8 @@
 from backtrader.indicators import CrossOver, AverageTrueRange, AdaptiveMovingAverage, MovingAverageSimple
 from backtrader import Strategy
 from backtrader import Order
+
+
 class KamaBuyStrategy(Strategy):
 
     @staticmethod
@@ -63,7 +65,8 @@ class KamaBuyStrategy(Strategy):
         risk_amount = balance * (risk / 100)
         stop_size = abs(entry_price - stop_price)
         units = risk_amount / stop_size
-        return int(units)
+        return units
+
 
 class KamaSellStrategy(Strategy):
 
@@ -77,6 +80,7 @@ class KamaSellStrategy(Strategy):
             'risk': 1.5,
             'balance': 10000,
         }
+
         if as_tuple:
             result_ = [(i, p_[i]) for i in p_]
             return tuple(result_)
@@ -86,10 +90,23 @@ class KamaSellStrategy(Strategy):
     params = get_params(as_tuple=True)
 
     def __init__(self):
-        self.ma = AdaptiveMovingAverage(period=self.p.kama_period)
-        self.cross_over = CrossOver(self.data.close, self.ma)
-        self.atr = AverageTrueRange(period=self.p.atr_period)
-        self.sma240 = MovingAverageSimple(period=240)
+        self.ma = AdaptiveMovingAverage(
+            period=self.p.kama_period
+        )
+
+        self.cross_over = CrossOver(
+            self.data.close,
+            self.ma
+        )
+
+        self.atr = AverageTrueRange(
+            period=self.p.atr_period
+        )
+
+        self.sma240 = MovingAverageSimple(
+            period=240
+        )
+
         self.trade_id = 1
 
     def generate_trade_id(self):
@@ -97,19 +114,33 @@ class KamaSellStrategy(Strategy):
         return self.trade_id
 
     def next(self):
-        if self.cross_over[0] > 0 and self.sma240[0] < self.data.close[0]:
+
+        # Price crosses BELOW KAMA
+        # Price is also below SMA240
+        if (
+            self.cross_over[0] < 0
+            and self.sma240[0] > self.data.close[0]
+        ):
+
             entry = self.data.close[0]
             atr = self.atr[0]
-            tp = entry + (atr * self.p.tp_size)
 
+            # Take Profit BELOW entry
+            tp = entry - (atr * self.p.tp_size)
             tp = round(tp, 5)
 
-            stop = entry - (atr * self.p.stop_size)
+            # Stop Loss ABOVE entry
+            stop = entry + (atr * self.p.stop_size)
             stop = round(stop, 5)
 
-            trade_size = self._get_size(entry, stop, self.p.balance, self.p.risk)
+            trade_size = self._get_size(
+                entry,
+                stop,
+                self.p.balance,
+                self.p.risk
+            )
 
-            self.buy_bracket(
+            self.sell_bracket(
                 exectype=Order.Market,
                 stopprice=stop,
                 limitprice=tp,
@@ -121,11 +152,16 @@ class KamaSellStrategy(Strategy):
             self,
             entry_price: float,
             stop_price: float,
-            balance: int = 10000,
+            balance: float = 10000,
             risk: float = 1,
     ):
-        risk_amount = balance * (risk / 100)
-        stop_size = abs(entry_price - stop_price)
-        units = risk_amount / stop_size
-        return int(units)
 
+        risk_amount = balance * (risk / 100)
+
+        stop_size = abs(
+            entry_price - stop_price
+        )
+
+        units = risk_amount / stop_size
+
+        return units

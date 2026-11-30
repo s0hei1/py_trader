@@ -6,7 +6,7 @@ import datetime as dt
 import pandas as pd
 
 from apps.py_trader.data.enums.times_frame_enum import TimeFrameEnum
-from apps.py_trader.data.models.models import Pattern, PatternGroup
+from apps.py_trader.data.models import Pattern, PatternGroup
 
 
 class PatternRepo:

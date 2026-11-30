@@ -1,7 +1,7 @@
 from sqlalchemy import select, ScalarResult
 from sqlalchemy.ext.asyncio import AsyncSession
 from apps.py_trader.data.exc import NoResultException
-from apps.py_trader.data.models.models import Strategy
+from apps.py_trader.data.models import Strategy
 
 
 class StrategyRepo:

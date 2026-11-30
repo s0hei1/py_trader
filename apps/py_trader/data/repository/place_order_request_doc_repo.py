@@ -1,6 +1,6 @@
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from apps.py_trader.data.models.models import PlaceOrderRequestDoc
+from apps.py_trader.data.models import PlaceOrderRequestDoc
 
 
 class PlaceOrderRequestDocRepo:

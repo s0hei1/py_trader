@@ -2,14 +2,15 @@ from typing import Sequence
 import pandas as pd
 from fastapi import UploadFile
 from pydantic import BaseModel,ConfigDict
-from datetime import datetime
-from apps.market_data.data.models.models import Candle
+from pydantic.types import AwareDatetime
+from apps.py_trader.data.enums.times_frame_enum import TimeFrameEnum
+from apps.py_trader.data.models import Candle
 
 class CandleCreate(BaseModel):
     symbol_id: int
-    time_frame_id: int
+    time_frame_id: TimeFrameEnum
     broker_id: int
-    date_time: datetime
+    date_time: AwareDatetime
     open_: float
     high: float
     low: float
@@ -21,9 +22,9 @@ class CandleRead(BaseModel):
 
     id: int
     symbol_id: int
-    time_frame_id: int
+    time_frame_id: str
     broker_id: int
-    date_time: datetime
+    date_time: AwareDatetime
     open_: float
     high: float
     low: float

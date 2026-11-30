@@ -1,3 +1,0 @@
-
-class NoResultException(Exception):
-    pass
